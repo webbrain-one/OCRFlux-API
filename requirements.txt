@@ -1,0 +1,23 @@
+# FastAPI and server dependencies
+fastapi==0.115.6
+uvicorn[standard]==0.35.0
+pydantic==2.11.7
+pydantic-settings==2.10.1
+python-multipart==0.0.12
+
+# HTTP client
+requests==2.32.3
+
+# Model downloading and management
+huggingface-hub>=0.33.2
+
+# PyTorch for GPU detection (lightweight, may already be in OCRFlux image)
+torch>=2.5.1
+
+# Additional utilities
+python-dotenv==1.0.1
+
+# Development dependencies (optional)
+pytest==8.3.4
+pytest-asyncio==1.0.0
+httpx==0.28.1

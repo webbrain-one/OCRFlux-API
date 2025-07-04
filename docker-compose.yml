@@ -1,0 +1,56 @@
+version: "3.8"
+
+services:
+  ocrflux:
+    build: .
+    container_name: ocrflux-api
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    environment:
+      - APP_NAME=OCRFlux-API
+      - LOG_LEVEL=INFO
+      - PORT=${PORT:-8000} # Make port configurable
+      - MODEL_PATH=/OCRFlux-3B
+      - MAX_PDF_SIZE=104857600 # 100MB
+      - MAX_PAGES=1000
+      - MAX_PAGE_RETRIES=3
+      - REQUEST_TIMEOUT=600 # 10 minutes
+      - MAX_CONCURRENT_REQUESTS=5
+      - GPU_MEMORY_UTILIZATION=0.8
+      - MAX_MODEL_LEN=8192
+      - WORKERS=1
+      - REQUIRE_GPU=true
+      # Model download settings
+      - HUGGINGFACE_MODEL_NAME=ChatDOC/OCRFlux-3B
+      - AUTO_DOWNLOAD_MODEL=true
+    volumes:
+      - ./logs:/app/logs
+      - /tmp/ocrflux:/tmp/ocrflux
+      # Use named volume for model persistence
+      - ocrflux_model:/OCRFlux-3B
+      # Mount workspace for processing (optional)
+      - ./workspace:/workspace
+    restart: unless-stopped
+    # Enable GPU support
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all # Use all available GPUs
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "sh", "-c", "curl -f http://localhost:${PORT:-8000}/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 300s # Allow more time for model download on first run
+
+volumes:
+  ocrflux_model:
+    name: ocrflux_model
+    driver: local
+
+networks:
+  default:
+    name: ocrflux-network
