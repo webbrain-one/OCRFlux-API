@@ -1,3 +1,5 @@
+
+
 # OCRFlux API - FastAPI Wrapper for ChatDOC's OCRFlux
 
 A production-ready FastAPI wrapper around [ChatDOC's OCRFlux](https://github.com/chatdoc-com/OCRFlux), providing REST API endpoints for PDF processing with state-of-the-art OCR capabilities. OCRFlux delivers superior document understanding by converting PDFs and images to high-quality Markdown format.
@@ -168,6 +170,7 @@ Configure the service using environment variables in `docker-compose.yml`:
 
 | Variable                 | Default              | Description                        |
 | ------------------------ | -------------------- | ---------------------------------- |
+| `PORT`                   | `8000`               | Port to run the API server on      |
 | `MODEL_PATH`             | `/OCRFlux-3B`        | Path to OCRFlux model in container |
 | `HUGGINGFACE_MODEL_NAME` | `ChatDOC/OCRFlux-3B` | HuggingFace model repository       |
 | `AUTO_DOWNLOAD_MODEL`    | `true`               | Enable automatic model downloading |
